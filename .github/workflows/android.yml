@@ -1,4 +1,3 @@
-
 name: Build Bangla AI Assistant APK
 
 on:
@@ -29,6 +28,8 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build Debug APK
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: gradle assembleDebug
 
       - name: Upload APK
@@ -37,3 +38,4 @@ jobs:
           name: Bangla-AI-Assistant-APK
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+          
